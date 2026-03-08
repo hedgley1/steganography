@@ -2,7 +2,8 @@
 def message_to_binary(message):
     message = message + "###"
     binary_result = ""
-# Convert each character to its 8-bit binary representation
+    
+    # Convert each character to its 8-bit binary representation
     for char in message:
         binary_word = (format(ord(char), '08b'))
 
@@ -22,7 +23,8 @@ def image_identity (img):
     return image
 
 
-# Hides binary message in the image's LSBs and saves it
+# Hides binary message in the image's Least Significant Bit (LSB) and saves it
+
 def encode(img, message):
     
 
@@ -35,6 +37,9 @@ def encode(img, message):
     width, height = image.size
 
     bit_index = 0
+
+    # Loops through pixels based on image width and height
+    # to change the LSB of 3 channels (R, G, B)
 
     for x in range(width):
 
@@ -79,8 +84,10 @@ def encode(img, message):
         if bit_index >= len(binary):
             break
 
+    # Saves encoded image with secret message
     image.save("encoded_image.png", format="PNG")
 
+# Calls encode function (hides secret message within an image)
 encode("ada.png", "this is a secret message")
 
 
